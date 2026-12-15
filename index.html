@@ -1,0 +1,1753 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Рейс VE 1109 — Владислав &amp; Екатерина | 11.09.2027</title>
+
+    <!-- Google Fonts: Cormorant Garamond, Montserrat, Space Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        paper: '#F8F5F0',
+                        'sky-mist': '#EBF3F8',
+                        'sky-soft': '#C9DCE8',
+                        'sky-steel': '#7EA3BE',
+                        burgundy: '#6E1E2B',
+                        'burgundy-deep': '#4A121D',
+                        navy: '#1B2A4A',
+                        'navy-muted': '#4D5C78',
+                        sand: '#D9C9B6'
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Montserrat"', 'sans-serif'],
+                        mono: ['"Space Mono"', 'monospace']
+                    },
+                    boxShadow: {
+                        ticket: '0 24px 60px -15px rgba(27, 42, 74, 0.16), 0 8px 20px -8px rgba(110, 30, 43, 0.08)',
+                        card: '0 12px 35px -10px rgba(27, 42, 74, 0.09)',
+                        tag: '0 14px 28px -8px rgba(27, 42, 74, 0.18)',
+                        passport: '0 28px 65px -14px rgba(74, 18, 29, 0.45), 0 10px 24px -8px rgba(27, 42, 74, 0.25)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F8F5F0;
+            color: #1B2A4A;
+            overflow-x: hidden;
+        }
+
+        /* Фоновый паттерн с лёгкими градиентами неба и бумаги */
+        .aviation-bg {
+            background-color: #F8F5F0;
+            background-image:
+                radial-gradient(circle at 12% 10%, rgba(201, 220, 232, 0.72) 0%, rgba(201, 220, 232, 0) 45%),
+                radial-gradient(circle at 88% 18%, rgba(110, 30, 43, 0.07) 0%, rgba(110, 30, 43, 0) 42%),
+                radial-gradient(circle at 50% 90%, rgba(235, 243, 248, 0.9) 0%, rgba(235, 243, 248, 0) 55%);
+        }
+
+        /* ==================== 3D АНИМАЦИЯ ОБЛОЖКИ ПАСПОРТА ==================== */
+        .passport-scene {
+            perspective: 1600px;
+        }
+
+        .passport-cover-3d {
+            transform-origin: left center;
+            transform-style: preserve-3d;
+            transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.75s ease 0.2s;
+            will-change: transform, opacity;
+        }
+
+        .passport-backing {
+            transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.15s, opacity 0.65s ease 0.25s;
+            will-change: transform, opacity;
+        }
+
+        .splash-overlay {
+            transition: opacity 0.65s ease 0.35s, visibility 0.65s ease 0.35s;
+        }
+
+        /* Состояние раскрытия паспорта */
+        .splash-overlay.is-opening .passport-cover-3d {
+            transform: rotateY(-115deg);
+            opacity: 0;
+        }
+
+        .splash-overlay.is-opening .passport-backing {
+            transform: translateY(24px) scale(0.96);
+            opacity: 0;
+        }
+
+        .splash-overlay.is-opening {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .splash-overlay.is-hidden {
+            display: none;
+        }
+
+        /* Тонкая линия тиснения корешка паспорта */
+        .passport-spine-line {
+            background: linear-gradient(
+                to right,
+                rgba(0, 0, 0, 0.28) 0%,
+                rgba(255, 255, 255, 0.12) 45%,
+                rgba(0, 0, 0, 0.2) 100%
+            );
+        }
+
+        /* Полукруглые вырезы (notches) для билета */
+        .ticket-notch-top,
+        .ticket-notch-bottom,
+        .ticket-notch-left,
+        .ticket-notch-right {
+            position: absolute;
+            width: 28px;
+            height: 28px;
+            border-radius: 9999px;
+            background-color: #F8F5F0;
+            z-index: 20;
+            box-shadow: inset 0 0 8px rgba(27, 42, 74, 0.08);
+        }
+
+        /* Перфорация */
+        .perforation-v {
+            background-image: linear-gradient(to bottom, #C9DCE8 50%, transparent 50%);
+            background-size: 2px 12px;
+            background-repeat: repeat-y;
+        }
+        .perforation-h {
+            background-image: linear-gradient(to right, #C9DCE8 50%, transparent 50%);
+            background-size: 12px 2px;
+            background-repeat: repeat-x;
+        }
+
+        /* Анимация появления при прокрутке */
+        .reveal {
+            opacity: 0;
+            transform: translateY(26px);
+            transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+
+        /* Эффект табло аэропорта (разделительная линия посередине цифры) */
+        .flip-digit {
+            position: relative;
+        }
+        .flip-digit::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 50%;
+            height: 1px;
+            background: rgba(248, 245, 240, 0.16);
+        }
+
+        /* Кастомные радио и чекбоксы */
+        .custom-radio:checked + label {
+            border-color: #6E1E2B;
+            background-color: rgba(110, 30, 43, 0.05);
+            color: #4A121D;
+        }
+        .custom-radio:checked + label .radio-dot {
+            border-color: #6E1E2B;
+            background-color: #6E1E2B;
+            box-shadow: inset 0 0 0 3px #FFFFFF;
+        }
+
+        .custom-checkbox:checked + label {
+            border-color: #7EA3BE;
+            background-color: #EBF3F8;
+            color: #1B2A4A;
+        }
+        .custom-checkbox:checked + label .check-box {
+            border-color: #6E1E2B;
+            background-color: #6E1E2B;
+        }
+        .custom-checkbox:checked + label .check-icon {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Паспортная печать */
+        .passport-stamp {
+            border: 2px dashed currentColor;
+            box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.4);
+        }
+
+        /* Багажная бирка */
+        .luggage-tag {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+        }
+        .luggage-tag:hover,
+        .luggage-tag.tag-active {
+            transform: translateY(-10px) rotate(-1.5deg);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-sky-soft selection:text-burgundy-deep overflow-hidden">
+
+    <!-- ==================== 0. ОТКРЫВАЮЩАЯ СТРАНИЦА (СВАДЕБНЫЙ ПАСПОРТ) ==================== -->
+    <div id="passportOverlay"
+         class="splash-overlay aviation-bg fixed inset-0 z-50 flex items-center justify-center px-4 py-6 sm:p-6 overflow-y-auto"
+         role="dialog"
+         aria-modal="true"
+         aria-label="Свадебное приглашение — Обложка паспорта">
+
+        <div class="passport-scene relative w-full max-w-[360px] sm:max-w-[390px] my-auto flex flex-col items-center">
+            <!-- ЗАДНИЙ СЛОЙ: Белый посадочный талон-подложка, выступающий сверху и снизу -->
+            <div class="passport-backing relative w-[86%] bg-white border border-sky-soft/90 rounded-md shadow-card flex flex-col justify-between px-4 sm:px-5 pt-4 pb-3.5 min-h-[550px] sm:min-h-[600px]">
+                <!-- Верхняя выступающая часть -->
+                <div class="text-center pt-0.5 pb-2">
+                    <p class="font-sans text-[11px] sm:text-xs font-medium uppercase tracking-[0.18em] text-navy">
+                        ВЫ ПОЛУЧИЛИ ПРИГЛАШЕНИЕ
+                    </p>
+                </div>
+
+                <!-- Нижняя выступающая часть со штрихкодом -->
+                <div class="pt-3 flex flex-col items-center">
+                    <svg class="w-full h-10 sm:h-11 text-navy" viewBox="0 0 240 44" fill="currentColor" aria-hidden="true">
+                        <rect x="2" y="2" width="3" height="40"/>
+                        <rect x="8" y="2" width="1.5" height="40"/>
+                        <rect x="12" y="2" width="4" height="40"/>
+                        <rect x="19" y="2" width="2" height="40"/>
+                        <rect x="24" y="2" width="1.5" height="40"/>
+                        <rect x="29" y="2" width="5" height="40"/>
+                        <rect x="37" y="2" width="2" height="40"/>
+                        <rect x="42" y="2" width="3.5" height="40"/>
+                        <rect x="49" y="2" width="1.5" height="40"/>
+                        <rect x="54" y="2" width="4" height="40"/>
+                        <rect x="61" y="2" width="2" height="40"/>
+                        <rect x="66" y="2" width="5" height="40"/>
+                        <rect x="74" y="2" width="1.5" height="40"/>
+                        <rect x="79" y="2" width="3" height="40"/>
+                        <rect x="85" y="2" width="2" height="40"/>
+                        <rect x="91" y="2" width="4.5" height="40"/>
+                        <rect x="99" y="2" width="1.5" height="40"/>
+                        <rect x="104" y="2" width="3" height="40"/>
+                        <rect x="110" y="2" width="5" height="40"/>
+                        <rect x="118" y="2" width="2" height="40"/>
+                        <rect x="123" y="2" width="1.5" height="40"/>
+                        <rect x="128" y="2" width="4" height="40"/>
+                        <rect x="135" y="2" width="2" height="40"/>
+                        <rect x="141" y="2" width="3.5" height="40"/>
+                        <rect x="148" y="2" width="1.5" height="40"/>
+                        <rect x="153" y="2" width="5" height="40"/>
+                        <rect x="161" y="2" width="2" height="40"/>
+                        <rect x="166" y="2" width="3" height="40"/>
+                        <rect x="172" y="2" width="1.5" height="40"/>
+                        <rect x="177" y="2" width="4.5" height="40"/>
+                        <rect x="185" y="2" width="2" height="40"/>
+                        <rect x="190" y="2" width="3" height="40"/>
+                        <rect x="196" y="2" width="1.5" height="40"/>
+                        <rect x="201" y="2" width="4" height="40"/>
+                        <rect x="208" y="2" width="2.5" height="40"/>
+                        <rect x="214" y="2" width="4" height="40"/>
+                        <rect x="221" y="2" width="1.5" height="40"/>
+                        <rect x="226" y="2" width="3.5" height="40"/>
+                        <rect x="233" y="2" width="3" height="40"/>
+                    </svg>
+                    <span class="font-mono text-[9px] sm:text-[10px] tracking-[0.26em] text-navy-muted mt-1">
+                        VE-11092027-SPB
+                    </span>
+                </div>
+            </div>
+
+            <!-- ПЕРЕДНИЙ СЛОЙ: Обложка свадебного паспорта -->
+            <div id="passportCover"
+                 class="passport-cover-3d cursor-pointer absolute inset-x-0 top-11 sm:top-12 bottom-16 sm:bottom-[72px] bg-gradient-to-br from-burgundy via-burgundy-deep to-navy rounded-l-md rounded-r-3xl shadow-passport text-paper flex flex-col justify-between items-center px-6 sm:px-8 py-7 sm:py-8 overflow-hidden">
+                <!-- Вертикальная линия тиснения сгиба корешка слева -->
+                <div class="pointer-events-none absolute top-0 bottom-0 left-3.5 w-1 passport-spine-line opacity-70"></div>
+
+                <!-- Деликатная внутренняя тиснёная рамка -->
+                <div class="pointer-events-none absolute inset-3 left-5 rounded-l-none rounded-r-2xl border border-sand/30"></div>
+
+                <!-- Заголовок паспорта -->
+                <div class="relative z-10 text-center pl-2">
+                    <h2 class="font-sans text-2xl sm:text-[28px] font-semibold uppercase tracking-[0.26em] text-paper leading-tight">
+                        PASSPORT
+                    </h2>
+                    <p class="font-sans text-[10px] sm:text-xs font-medium uppercase tracking-[0.24em] text-sand mt-1">
+                        WEDDING INVITATION
+                    </p>
+                </div>
+
+                <!-- Векторная SVG-эмблема розы ветров / компаса -->
+                <div class="relative z-10 w-44 h-44 sm:w-52 sm:h-52 my-1 pl-2 flex items-center justify-center">
+                    <svg viewBox="0 0 240 240" class="w-full h-full drop-shadow-sm" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <!-- Внешние декоративные окружности шкалы -->
+                        <circle cx="120" cy="120" r="76" stroke="#D9C9B6" stroke-width="1" stroke-opacity="0.7"/>
+                        <circle cx="120" cy="120" r="70" stroke="#F8F5F0" stroke-width="1.2" stroke-opacity="0.85"/>
+                        <circle cx="120" cy="120" r="62" stroke="#D9C9B6" stroke-width="1" stroke-dasharray="2 3.5" stroke-opacity="0.85"/>
+                        <circle cx="120" cy="120" r="54" stroke="#F8F5F0" stroke-width="0.7" stroke-opacity="0.45"/>
+
+                        <!-- Диагональные тонкие лучи -->
+                        <line x1="120" y1="30" x2="120" y2="210" stroke="#D9C9B6" stroke-width="0.6" stroke-opacity="0.4"/>
+                        <line x1="30" y1="120" x2="210" y2="120" stroke="#D9C9B6" stroke-width="0.6" stroke-opacity="0.4"/>
+                        <line x1="56" y1="56" x2="184" y2="184" stroke="#D9C9B6" stroke-width="0.7" stroke-opacity="0.5"/>
+                        <line x1="184" y1="56" x2="56" y2="184" stroke="#D9C9B6" stroke-width="0.7" stroke-opacity="0.5"/>
+
+                        <!-- Второстепенные 4 луча компаса (NE, SE, SW, NW) -->
+                        <polygon points="120,120 128,112 162,78 120,108" fill="#D9C9B6" fill-opacity="0.75"/>
+                        <polygon points="120,120 112,112 162,78 132,120" fill="#F8F5F0" fill-opacity="0.35"/>
+
+                        <polygon points="120,120 128,128 162,162 120,132" fill="#D9C9B6" fill-opacity="0.75"/>
+                        <polygon points="120,120 112,128 162,162 132,120" fill="#F8F5F0" fill-opacity="0.35"/>
+
+                        <polygon points="120,120 112,128 78,162 120,132" fill="#D9C9B6" fill-opacity="0.75"/>
+                        <polygon points="120,120 128,128 78,162 108,120" fill="#F8F5F0" fill-opacity="0.35"/>
+
+                        <polygon points="120,120 112,112 78,78 120,108" fill="#D9C9B6" fill-opacity="0.75"/>
+                        <polygon points="120,120 128,112 78,78 108,120" fill="#F8F5F0" fill-opacity="0.35"/>
+
+                        <!-- Главные 4 луча розы ветров (N, E, S, W) -->
+                        <!-- Север (N) -->
+                        <polygon points="120,38 131,109 120,120" fill="#F8F5F0"/>
+                        <polygon points="120,38 109,109 120,120" fill="#D9C9B6" fill-opacity="0.55" stroke="#F8F5F0" stroke-width="0.9"/>
+                        <!-- Юг (S) -->
+                        <polygon points="120,202 109,131 120,120" fill="#F8F5F0"/>
+                        <polygon points="120,202 131,131 120,120" fill="#D9C9B6" fill-opacity="0.55" stroke="#F8F5F0" stroke-width="0.9"/>
+                        <!-- Восток (E) -->
+                        <polygon points="202,120 131,131 120,120" fill="#F8F5F0"/>
+                        <polygon points="202,120 131,109 120,120" fill="#D9C9B6" fill-opacity="0.55" stroke="#F8F5F0" stroke-width="0.9"/>
+                        <!-- Запад (W) -->
+                        <polygon points="38,120 109,109 120,120" fill="#F8F5F0"/>
+                        <polygon points="38,120 109,131 120,120" fill="#D9C9B6" fill-opacity="0.55" stroke="#F8F5F0" stroke-width="0.9"/>
+
+                        <!-- Центральный круг компаса -->
+                        <circle cx="120" cy="120" r="9" fill="#4A121D" stroke="#F8F5F0" stroke-width="2"/>
+                        <circle cx="120" cy="120" r="3.5" fill="#D9C9B6"/>
+
+                        <!-- Север: маленькое сердечко -->
+                        <path d="M120 27.5 C120 27.5 112.5 22.8 112.5 18.2 C112.5 15.8 114.4 14 116.6 14 C118.1 14 119.3 14.8 120 16 C120.7 14.8 121.9 14 123.4 14 C125.6 14 127.5 15.8 127.5 18.2 C127.5 22.8 120 27.5 120 27.5 Z" fill="#F8F5F0"/>
+
+                        <!-- Юг: маленький силуэт самолёта -->
+                        <g transform="translate(120, 222) scale(0.65) rotate(180)">
+                            <path d="M0 -12 L2 -4 L11 1 L11 3.5 L2 1.2 L2 7.5 L5.5 10 L5.5 12 L0 10.5 L-5.5 12 L-5.5 10 L-2 7.5 L-2 1.2 L-11 3.5 L-11 1 L-2 -4 Z" fill="#F8F5F0"/>
+                        </g>
+
+                        <!-- Запад: инициал «В» (Владислав) -->
+                        <text x="19" y="125" text-anchor="middle" fill="#F8F5F0" font-family="Montserrat, sans-serif" font-size="14" font-weight="600">В</text>
+
+                        <!-- Восток: инициал «Е» (Екатерина) -->
+                        <text x="221" y="125" text-anchor="middle" fill="#F8F5F0" font-family="Montserrat, sans-serif" font-size="14" font-weight="600">Е</text>
+
+                        <!-- Декоративные точки на диагоналях -->
+                        <circle cx="52" cy="52" r="2" fill="#D9C9B6"/>
+                        <circle cx="188" cy="52" r="2" fill="#D9C9B6"/>
+                        <circle cx="52" cy="188" r="2" fill="#D9C9B6"/>
+                        <circle cx="188" cy="188" r="2" fill="#D9C9B6"/>
+                    </svg>
+                </div>
+
+                <!-- Имена, дата и кнопка открытия -->
+                <div class="relative z-10 w-full text-center pl-2">
+                    <p class="font-sans text-sm sm:text-base font-medium uppercase tracking-[0.2em] text-paper">
+                        ВЛАДИСЛАВ И ЕКАТЕРИНА
+                    </p>
+                    <p class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-sand mt-1.5 mb-5">
+                        11.09.2027 • РЕЙС VE 1109
+                    </p>
+
+                    <button id="openPassportBtn"
+                            type="button"
+                            class="w-full py-3.5 px-5 rounded-xl bg-white hover:bg-sky-mist text-burgundy font-sans text-xs sm:text-[13px] font-bold uppercase tracking-[0.16em] shadow-md hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 cursor-pointer">
+                        ОТКРЫТЬ ПРИГЛАШЕНИЕ
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Мини-кнопка возврата к обложке паспорта (появляется после открытия) -->
+    <button id="reopenPassportBtn"
+            type="button"
+            aria-label="Показать обложку паспорта"
+            class="fixed top-4 right-4 z-40 hidden items-center gap-1.5 px-3 py-2 rounded-full bg-white/85 hover:bg-white text-navy hover:text-burgundy border border-sky-soft/90 shadow-sm backdrop-blur-sm font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.14em] transition-all duration-300 cursor-pointer">
+        <svg class="w-3.5 h-3.5 text-burgundy flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25" />
+        </svg>
+        <span>Обложка</span>
+    </button>
+
+    <!-- ==================== 1. ГЛАВНЫЙ ЭКРАН — ПОСАДОЧНЫЙ БИЛЕТ ==================== -->
+    <header class="aviation-bg relative min-h-screen flex flex-col justify-center items-center px-4 sm:px-6 py-10 md:py-14">
+        <!-- Верхняя мини-строка статуса -->
+        <div class="mb-6 flex items-center gap-2.5 text-[11px] sm:text-xs font-mono tracking-[0.22em] text-navy-muted uppercase reveal active">
+            <span class="w-2 h-2 rounded-full bg-burgundy animate-pulse"></span>
+            <span>Регистрация открыта • Рейс VE 1109</span>
+        </div>
+
+        <!-- Карточка посадочного билета -->
+        <div class="relative w-full max-w-5xl bg-white rounded-3xl shadow-ticket border border-sky-soft/70 overflow-hidden reveal active reveal-delay-1">
+            <!-- Верхняя цветная плашка билета -->
+            <div class="bg-gradient-to-r from-burgundy-deep via-burgundy to-navy px-5 sm:px-8 py-3.5 sm:py-4 flex flex-wrap items-center justify-between gap-2 text-white">
+                <div class="flex items-center gap-2.5">
+                    <svg class="w-5 h-5 text-sky-soft flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+                    </svg>
+                    <span class="font-mono text-[10px] sm:text-xs tracking-[0.18em] uppercase font-bold">
+                        WEDDING AIRLINES • ПОСАДОЧНЫЙ ТАЛОН / BOARDING PASS
+                    </span>
+                </div>
+                <span class="font-mono text-[10px] sm:text-xs tracking-[0.2em] uppercase px-3 py-1 rounded-full bg-white/15 border border-white/25 text-sky-mist">
+                    FIRST CLASS OF LOVE
+                </span>
+            </div>
+
+            <!-- Тело билета: Основная часть + Корешок -->
+            <div class="relative flex flex-col lg:flex-row">
+                <!-- ОСНОВНАЯ ЧАСТЬ БИЛЕТА -->
+                <div class="flex-1 p-6 sm:p-8 lg:p-10 relative">
+                    <!-- Имена молодожёнов -->
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-6 border-b border-sky-soft/60">
+                        <div>
+                            <p class="font-mono text-[10px] sm:text-xs uppercase tracking-[0.22em] text-sky-steel mb-1">
+                                Пассажиры главного рейса / Couple
+                            </p>
+                            <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-semibold text-burgundy leading-none">
+                                Владислав <span class="italic font-normal text-sky-steel">&amp;</span> Екатерина
+                            </h1>
+                        </div>
+                        <div class="hidden sm:block text-right">
+                            <span class="inline-block font-mono text-[10px] uppercase tracking-[0.2em] px-2.5 py-1 rounded bg-sky-mist text-navy border border-sky-soft">
+                                Priority Boarding
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Маршрут SPB ✈ LOVE -->
+                    <div class="py-6 sm:py-7 flex items-center justify-between gap-3 sm:gap-6">
+                        <div class="text-left">
+                            <div class="font-mono text-3xl sm:text-5xl font-bold text-navy tracking-wider">SPB</div>
+                            <div class="text-[11px] sm:text-xs text-navy-muted mt-1">Санкт-Петербург</div>
+                        </div>
+
+                        <div class="flex-1 flex flex-col items-center px-2">
+                            <div class="w-full flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full border-2 border-burgundy"></span>
+                                <div class="flex-1 border-t-2 border-dashed border-sky-steel/70"></div>
+                                <svg class="w-6 h-6 sm:w-7 sm:h-7 text-burgundy transform rotate-90 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+                                </svg>
+                                <div class="flex-1 border-t-2 border-dashed border-sky-steel/70"></div>
+                                <span class="w-2 h-2 rounded-full bg-burgundy"></span>
+                            </div>
+                            <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-sky-steel mt-1.5">
+                                Прямой рейс навсегда
+                            </span>
+                        </div>
+
+                        <div class="text-right">
+                            <div class="font-mono text-3xl sm:text-5xl font-bold text-burgundy tracking-wider">LOVE</div>
+                            <div class="text-[11px] sm:text-xs text-navy-muted mt-1">Счастливая жизнь</div>
+                        </div>
+                    </div>
+
+                    <!-- Информационная сетка билета -->
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-5 pt-5 border-t border-sky-soft/60 bg-sky-mist/35 -mx-6 sm:-mx-8 lg:-mx-10 px-6 sm:px-8 lg:px-10 pb-6 -mb-6 sm:-mb-8 lg:-mb-10">
+                        <div>
+                            <div class="font-mono text-[10px] uppercase tracking-wider text-navy-muted">РЕЙС / FLIGHT</div>
+                            <div class="font-mono text-sm sm:text-base font-bold text-navy mt-0.5">VE 1109</div>
+                        </div>
+                        <div>
+                            <div class="font-mono text-[10px] uppercase tracking-wider text-navy-muted">ДАТА / DATE</div>
+                            <div class="font-mono text-sm sm:text-base font-bold text-burgundy mt-0.5">11.09.2027</div>
+                        </div>
+                        <div>
+                            <div class="font-mono text-[10px] uppercase tracking-wider text-navy-muted">ПОСАДКА / BOARDING</div>
+                            <div class="font-mono text-sm sm:text-base font-bold text-navy mt-0.5">14:00</div>
+                        </div>
+                        <div>
+                            <div class="font-mono text-[10px] uppercase tracking-wider text-navy-muted">ГЕЙТ / GATE</div>
+                            <div class="font-mono text-xs sm:text-sm font-bold text-navy mt-0.5">ЗАГС ЦЕНТР. Р-НА</div>
+                        </div>
+                        <div>
+                            <div class="font-mono text-[10px] uppercase tracking-wider text-navy-muted">КЛАСС / CLASS</div>
+                            <div class="font-mono text-sm sm:text-base font-bold text-burgundy mt-0.5">LOVE VIP</div>
+                        </div>
+                        <div>
+                            <div class="font-mono text-[10px] uppercase tracking-wider text-navy-muted">МЕСТО / SEAT</div>
+                            <div class="font-mono text-xs sm:text-sm font-bold text-navy mt-0.5">В НАШЕМ СЕРДЦЕ</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ЛИНИЯ ОТРЫВА + ВЫРЕЗЫ -->
+                <!-- Десктоп: вертикальная перфорация -->
+                <div class="hidden lg:block relative w-0.5 perforation-v flex-shrink-0">
+                    <div class="ticket-notch-top -top-3.5 -left-3.5"></div>
+                    <div class="ticket-notch-bottom -bottom-3.5 -left-3.5"></div>
+                </div>
+                <!-- Мобильный: горизонтальная перфорация -->
+                <div class="lg:hidden relative h-0.5 w-full perforation-h my-0">
+                    <div class="ticket-notch-left -left-3.5 -top-3.5"></div>
+                    <div class="ticket-notch-right -right-3.5 -top-3.5"></div>
+                </div>
+
+                <!-- ОТРЫВНОЙ КОРЕШОК БИЛЕТА -->
+                <div class="lg:w-72 bg-sky-mist/50 p-6 sm:p-8 flex flex-col justify-between gap-5">
+                    <div>
+                        <div class="flex items-center justify-between border-b border-sky-soft pb-3 mb-4">
+                            <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-navy-muted">Stub</span>
+                            <span class="font-mono text-xs font-bold text-burgundy">VE 1109</span>
+                        </div>
+
+                        <div class="grid grid-cols-2 lg:grid-cols-1 gap-3 font-mono text-xs">
+                            <div class="flex lg:justify-between flex-col lg:flex-row">
+                                <span class="text-navy-muted text-[10px] uppercase">Маршрут</span>
+                                <span class="font-bold text-navy">SPB ✈ LOVE</span>
+                            </div>
+                            <div class="flex lg:justify-between flex-col lg:flex-row">
+                                <span class="text-navy-muted text-[10px] uppercase">Дата</span>
+                                <span class="font-bold text-burgundy">11.09.2027</span>
+                            </div>
+                            <div class="flex lg:justify-between flex-col lg:flex-row">
+                                <span class="text-navy-muted text-[10px] uppercase">Посадка</span>
+                                <span class="font-bold text-navy">14:00 МСК</span>
+                            </div>
+                            <div class="flex lg:justify-between flex-col lg:flex-row">
+                                <span class="text-navy-muted text-[10px] uppercase">Класс</span>
+                                <span class="font-bold text-navy">LOVE VIP</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Декоративный SVG-штрихкод -->
+                    <div class="bg-white rounded-xl p-3 border border-sky-soft/80 flex flex-col items-center">
+                        <svg class="w-full h-11 text-navy" viewBox="0 0 220 44" fill="currentColor" aria-hidden="true">
+                            <rect x="4" y="2" width="3" height="40"/>
+                            <rect x="10" y="2" width="1.5" height="40"/>
+                            <rect x="14" y="2" width="4" height="40"/>
+                            <rect x="21" y="2" width="2" height="40"/>
+                            <rect x="26" y="2" width="1.5" height="40"/>
+                            <rect x="31" y="2" width="5" height="40"/>
+                            <rect x="39" y="2" width="2" height="40"/>
+                            <rect x="44" y="2" width="3.5" height="40"/>
+                            <rect x="51" y="2" width="1.5" height="40"/>
+                            <rect x="56" y="2" width="4" height="40"/>
+                            <rect x="63" y="2" width="2" height="40"/>
+                            <rect x="68" y="2" width="5" height="40"/>
+                            <rect x="76" y="2" width="1.5" height="40"/>
+                            <rect x="81" y="2" width="3" height="40"/>
+                            <rect x="87" y="2" width="2" height="40"/>
+                            <rect x="93" y="2" width="4.5" height="40"/>
+                            <rect x="101" y="2" width="1.5" height="40"/>
+                            <rect x="106" y="2" width="3" height="40"/>
+                            <rect x="112" y="2" width="5" height="40"/>
+                            <rect x="120" y="2" width="2" height="40"/>
+                            <rect x="125" y="2" width="1.5" height="40"/>
+                            <rect x="130" y="2" width="4" height="40"/>
+                            <rect x="137" y="2" width="2" height="40"/>
+                            <rect x="143" y="2" width="3.5" height="40"/>
+                            <rect x="150" y="2" width="1.5" height="40"/>
+                            <rect x="155" y="2" width="5" height="40"/>
+                            <rect x="163" y="2" width="2" height="40"/>
+                            <rect x="168" y="2" width="3" height="40"/>
+                            <rect x="174" y="2" width="1.5" height="40"/>
+                            <rect x="179" y="2" width="4.5" height="40"/>
+                            <rect x="187" y="2" width="2" height="40"/>
+                            <rect x="192" y="2" width="3" height="40"/>
+                            <rect x="198" y="2" width="1.5" height="40"/>
+                            <rect x="203" y="2" width="4" height="40"/>
+                            <rect x="210" y="2" width="2.5" height="40"/>
+                        </svg>
+                        <span class="font-mono text-[9px] tracking-[0.28em] text-navy-muted mt-1">VE-11092027-SPB</span>
+                    </div>
+
+                    <!-- Кнопка перехода к анкете -->
+                    <a href="#rsvp"
+                       class="w-full py-3 px-4 rounded-xl bg-burgundy hover:bg-burgundy-deep text-white font-mono text-xs uppercase tracking-[0.14em] text-center font-bold shadow-md hover:shadow-lg transition-all duration-300 flex items-center justify-center gap-2">
+                        <span>Пройти регистрацию</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==================== 2. ПРИВЕТСТВИЕ И НАШЕ ФОТО ==================== -->
+        <section id="welcome" class="py-16 sm:py-24 px-4 sm:px-6 max-w-5xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- Левая колонка: Тёплое обращение -->
+                <div class="lg:col-span-7 text-center lg:text-left reveal">
+                    <div class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.22em] text-sky-steel mb-3">
+                        <span>✈</span>
+                        <span>Обращение командиров рейса</span>
+                    </div>
+                    <h2 class="font-serif text-4xl sm:text-5xl text-burgundy font-semibold leading-tight mb-6">
+                        Добро пожаловать на борт нашего счастья!
+                    </h2>
+                    <div class="space-y-4 text-sm sm:text-base text-navy-muted leading-relaxed font-light">
+                        <p>
+                            Дорогие родные и близкие! Мы отправляемся в самое важное и долгожданное путешествие нашей жизни — создание семьи — и хотим разделить этот полёт именно с вами.
+                        </p>
+                        <p>
+                            Ваш посадочный талон уже оформлен: пристегните ремни, настройтесь на тёплые объятия, искренние улыбки и незабываемый вечер. Будем бесконечно счастливы видеть вас на борту!
+                        </p>
+                    </div>
+                    <div class="mt-7 pt-6 border-t border-sky-soft/70 flex flex-col sm:flex-row items-center lg:items-start justify-between gap-4">
+                        <p class="font-serif italic text-2xl sm:text-3xl text-burgundy">
+                            С любовью, Владислав и Екатерина
+                        </p>
+                        <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-sky-steel bg-sky-mist px-3 py-1.5 rounded-lg border border-sky-soft">
+                            SPB • 11.09.2027
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Правая колонка: Фоторамка-полароид / паспортный разворот -->
+                <div class="lg:col-span-5 flex flex-col items-center reveal reveal-delay-1">
+                    <div class="relative w-full max-w-[330px] bg-white p-3.5 pb-5 rounded-2xl shadow-ticket border border-sky-soft/80 transform rotate-1 hover:rotate-0 transition-transform duration-500">
+                        <!-- Декоративная скрепка сверху -->
+                        <div class="pointer-events-none absolute -top-4 left-8 w-6 h-12 rounded-full border-2 border-sky-steel/80 bg-transparent z-20"></div>
+
+                        <!-- Уголки для фото -->
+                        <div class="pointer-events-none absolute top-2 left-2 w-4 h-4 border-t-2 border-l-2 border-burgundy/40 rounded-tl"></div>
+                        <div class="pointer-events-none absolute top-2 right-2 w-4 h-4 border-t-2 border-r-2 border-burgundy/40 rounded-tr"></div>
+
+                        <!-- Область фото -->
+                        <div class="relative w-full aspect-[4/5] rounded-xl overflow-hidden bg-gradient-to-br from-sky-mist via-paper to-sky-soft/60 border border-sky-soft flex items-center justify-center">
+                            <!-- Локальное фото пары -->
+                            <img id="couplePhoto"
+                                 src="VE1109.webp"
+                                 alt="Владислав и Екатерина"
+                                 class="w-full h-full object-cover"
+                                 onerror="this.classList.add('hidden'); document.getElementById('photoFallback')?.classList.remove('hidden');" />
+
+                            <!-- Резервная заглушка (показывается только если файл VE1109.webp не найден) -->
+                            <div id="photoFallback" class="hidden p-6 text-center flex flex-col items-center justify-center">
+                                <div class="w-16 h-16 rounded-full bg-white/90 border border-sky-soft flex items-center justify-center text-burgundy mb-4 shadow-sm">
+                                    <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 0 1 5.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 0 0 2.25 2.25h15A2.25 2.25 0 0 0 21.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 0 0-1.134-.175 2.31 2.31 0 0 1-1.64-1.055l-.822-1.316a2.192 2.192 0 0 0-1.736-1.039 48.774 48.774 0 0 0-5.232 0 2.192 2.192 0 0 0-1.736 1.039l-.821 1.316Z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0ZM18.75 10.5h.008v.008h-.008V10.5Z" />
+                                    </svg>
+                                </div>
+                                <p class="font-serif text-2xl text-burgundy font-semibold">Владислав &amp; Екатерина</p>
+                                <p class="mt-1.5 text-xs text-navy-muted leading-relaxed">
+                                    Фото <span class="font-mono font-bold text-navy">VE1109.webp</span>
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Подпись внизу полароида (в нормальном потоке, не задевает печать) -->
+                        <div class="mt-3.5 px-1 pr-20 flex flex-col gap-1 text-left">
+                            <span class="font-serif italic text-base sm:text-lg leading-snug text-navy">
+                                Тогда мы ещё не знали, что полетим одним рейсом
+                            </span>
+                            <span class="font-mono text-[10px] text-sky-steel tracking-widest">
+                                VE 1109
+                            </span>
+                        </div>
+
+                        <!-- Круглая паспортная печать -->
+                        <div class="pointer-events-none absolute -bottom-5 -right-4 w-24 h-24 rounded-full passport-stamp text-burgundy/85 bg-paper/85 backdrop-blur-[1px] flex flex-col items-center justify-center text-center transform -rotate-12 shadow-sm">
+                            <span class="font-mono text-[8px] font-bold tracking-widest uppercase">11 SEP 2027</span>
+                            <span class="text-xs my-0.5">✈</span>
+                            <span class="font-mono text-[9px] font-bold tracking-wider uppercase border-t border-burgundy/40 pt-0.5">APPROVED</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. ОБРАТНЫЙ ОТСЧЁТ И КАЛЕНДАРЬ СЕНТЯБРЯ 2027 ==================== -->
+        <section id="countdown" class="py-16 sm:py-24 px-4 sm:px-6 bg-sky-mist/60 border-y border-sky-soft/70">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center mb-12 reveal">
+                    <p class="font-mono text-xs uppercase tracking-[0.26em] text-sky-steel mb-2">Flight Departure</p>
+                    <h2 class="font-serif text-4xl sm:text-5xl text-burgundy font-semibold">До вылета осталось</h2>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                    <!-- Электронное табло аэропорта -->
+                    <div class="lg:col-span-7 bg-navy text-paper rounded-3xl p-6 sm:p-9 shadow-ticket flex flex-col justify-between relative overflow-hidden reveal">
+                        <div class="pointer-events-none absolute -top-16 -right-16 w-48 h-48 rounded-full bg-sky-steel/15 blur-2xl"></div>
+                        <div class="pointer-events-none absolute -bottom-16 -left-16 w-48 h-48 rounded-full bg-burgundy/30 blur-2xl"></div>
+
+                        <div class="relative z-10 flex items-center justify-between border-b border-white/15 pb-4 mb-6">
+                            <div class="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-sky-soft">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                                <span>Табло вылета • SPB</span>
+                            </div>
+                            <span class="font-mono text-xs text-sand">11.09.2027 • 14:00</span>
+                        </div>
+
+                        <div id="countdownGrid" class="relative z-10 grid grid-cols-4 gap-2.5 sm:gap-4 my-auto">
+                            <div class="flip-digit bg-white/10 border border-white/15 rounded-2xl py-4 sm:py-6 px-1 text-center">
+                                <div id="cd-days" class="font-mono text-2xl sm:text-4xl md:text-5xl font-bold text-white">0</div>
+                                <div id="cd-days-label" class="font-mono text-[10px] sm:text-xs uppercase tracking-wider text-sky-soft mt-2">дней</div>
+                            </div>
+                            <div class="flip-digit bg-white/10 border border-white/15 rounded-2xl py-4 sm:py-6 px-1 text-center">
+                                <div id="cd-hours" class="font-mono text-2xl sm:text-4xl md:text-5xl font-bold text-white">00</div>
+                                <div id="cd-hours-label" class="font-mono text-[10px] sm:text-xs uppercase tracking-wider text-sky-soft mt-2">часов</div>
+                            </div>
+                            <div class="flip-digit bg-white/10 border border-white/15 rounded-2xl py-4 sm:py-6 px-1 text-center">
+                                <div id="cd-minutes" class="font-mono text-2xl sm:text-4xl md:text-5xl font-bold text-white">00</div>
+                                <div id="cd-minutes-label" class="font-mono text-[10px] sm:text-xs uppercase tracking-wider text-sky-soft mt-2">минут</div>
+                            </div>
+                            <div class="flip-digit bg-burgundy/80 border border-burgundy-deep rounded-2xl py-4 sm:py-6 px-1 text-center">
+                                <div id="cd-seconds" class="font-mono text-2xl sm:text-4xl md:text-5xl font-bold text-white">00</div>
+                                <div id="cd-seconds-label" class="font-mono text-[10px] sm:text-xs uppercase tracking-wider text-sky-mist mt-2">секунд</div>
+                            </div>
+                        </div>
+
+                        <p id="countdownMessage" class="hidden relative z-10 text-center font-serif italic text-3xl text-sky-soft my-6">
+                            Рейс VE 1109 в воздухе! Счастливого полёта!
+                        </p>
+
+                        <div class="relative z-10 mt-6 pt-4 border-t border-white/15 flex items-center justify-between font-mono text-[11px] text-sky-soft/80">
+                            <span>STATUS: ON TIME</span>
+                            <span>GATE: ЗАГС ЦЕНТР. Р-НА</span>
+                        </div>
+                    </div>
+
+                    <!-- Календарь на Сентябрь 2027 (1 сентября — среда, 11 сентября — суббота) -->
+                    <div class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 shadow-card border border-sky-soft/80 flex flex-col justify-between reveal reveal-delay-1">
+                        <div>
+                            <div class="flex items-center justify-between border-b border-sky-soft/60 pb-3.5 mb-4">
+                                <span class="font-serif text-3xl text-burgundy font-semibold">Сентябрь</span>
+                                <span class="font-mono text-xs tracking-[0.22em] text-navy bg-sky-mist px-3 py-1 rounded-full">2027</span>
+                            </div>
+
+                            <div class="grid grid-cols-7 gap-1 text-center font-mono text-[11px] uppercase text-navy-muted mb-3">
+                                <div>Пн</div>
+                                <div>Вт</div>
+                                <div>Ср</div>
+                                <div>Чт</div>
+                                <div>Пт</div>
+                                <div class="text-burgundy font-bold">Сб</div>
+                                <div class="text-burgundy font-bold">Вс</div>
+                            </div>
+
+                            <div class="grid grid-cols-7 gap-y-2 gap-x-1 text-center font-mono text-xs sm:text-sm text-navy">
+                                <!-- 1 сентября 2027 — среда (2 пустые ячейки) -->
+                                <div></div>
+                                <div></div>
+                                <div class="py-1.5">1</div>
+                                <div class="py-1.5">2</div>
+                                <div class="py-1.5">3</div>
+                                <div class="py-1.5 text-navy-muted">4</div>
+                                <div class="py-1.5 text-navy-muted">5</div>
+
+                                <div class="py-1.5">6</div>
+                                <div class="py-1.5">7</div>
+                                <div class="py-1.5">8</div>
+                                <div class="py-1.5">9</div>
+                                <div class="py-1.5">10</div>
+                                <!-- 11 сентября 2027 — суббота, визовая печать -->
+                                <div class="relative flex items-center justify-center">
+                                    <div class="w-10 h-10 rounded-full passport-stamp text-burgundy bg-burgundy/10 flex flex-col items-center justify-center font-bold leading-none transform -rotate-6">
+                                        <span class="text-xs">11</span>
+                                        <span class="text-[8px]">✈</span>
+                                    </div>
+                                </div>
+                                <div class="py-1.5 text-navy-muted">12</div>
+
+                                <div class="py-1.5">13</div>
+                                <div class="py-1.5">14</div>
+                                <div class="py-1.5">15</div>
+                                <div class="py-1.5">16</div>
+                                <div class="py-1.5">17</div>
+                                <div class="py-1.5 text-navy-muted">18</div>
+                                <div class="py-1.5 text-navy-muted">19</div>
+
+                                <div class="py-1.5">20</div>
+                                <div class="py-1.5">21</div>
+                                <div class="py-1.5">22</div>
+                                <div class="py-1.5">23</div>
+                                <div class="py-1.5">24</div>
+                                <div class="py-1.5 text-navy-muted">25</div>
+                                <div class="py-1.5 text-navy-muted">26</div>
+
+                                <div class="py-1.5">27</div>
+                                <div class="py-1.5">28</div>
+                                <div class="py-1.5">29</div>
+                                <div class="py-1.5">30</div>
+                            </div>
+                        </div>
+
+                        <p class="mt-5 pt-3.5 border-t border-sky-soft/50 text-center font-mono text-[11px] text-navy-muted">
+                            Суббота, <span class="text-burgundy font-bold">11.09.2027</span> — день вылета
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. ПРОГРАММА ПОЛЁТА / ТАЙМИНГ ДНЯ ==================== -->
+        <section id="schedule" class="py-16 sm:py-24 px-4 sm:px-6 max-w-4xl mx-auto">
+            <div class="text-center mb-14 reveal">
+                <p class="font-mono text-xs uppercase tracking-[0.26em] text-sky-steel mb-2">Flight Schedule</p>
+                <h2 class="font-serif text-4xl sm:text-5xl text-burgundy font-semibold">Программа полёта</h2>
+            </div>
+
+            <div class="relative max-w-2xl mx-auto">
+                <!-- Вертикальная пунктирная траектория -->
+                <div class="absolute left-6 sm:left-1/2 top-4 bottom-4 w-0.5 border-l-2 border-dashed border-sky-steel/70 sm:-translate-x-1/2"></div>
+
+                <!-- Этап 1: 14:00 -->
+                <div class="relative flex items-start sm:items-center mb-10 sm:mb-12 reveal">
+                    <div class="sm:w-1/2 sm:pr-10 sm:text-right pl-16 sm:pl-0 w-full">
+                        <span class="inline-block font-mono text-xl sm:text-2xl font-bold text-burgundy">14:00</span>
+                        <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-sky-steel mt-0.5">Регистрация на рейс</p>
+                        <h3 class="font-serif text-2xl font-semibold text-navy mt-1">Сбор гостей</h3>
+                        <p class="text-xs sm:text-sm text-navy-muted mt-1.5 leading-relaxed">
+                            Встречаемся, обнимаемся и готовимся к взлёту.<br>
+                            <span class="font-medium text-burgundy">Отдел ЗАГС Центрального района</span>
+                        </p>
+                    </div>
+                    <div class="absolute left-6 sm:left-1/2 -translate-x-1/2 w-12 h-12 rounded-full bg-white border-2 border-sky-steel text-navy flex items-center justify-center shadow-sm">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 6v.75m0 3v.75m0 3v.75m0 3V18m-9-5.25h5.25M7.5 15h3M3.375 5.25c-.621 0-1.125.504-1.125 1.125v3.026a2.999 2.999 0 0 1 0 5.198v3.026c0 .621.504 1.125 1.125 1.125h17.25c.621 0 1.125-.504 1.125-1.125v-3.026a2.999 2.999 0 0 1 0-5.198V6.375c0-.621-.504-1.125-1.125-1.125H3.375Z" />
+                        </svg>
+                    </div>
+                    <div class="hidden sm:block sm:w-1/2 sm:pl-10"></div>
+                </div>
+
+                <!-- Этап 2: 14:20 -->
+                <div class="relative flex items-start sm:items-center mb-10 sm:mb-12 reveal">
+                    <div class="hidden sm:block sm:w-1/2 sm:pr-10"></div>
+                    <div class="absolute left-6 sm:left-1/2 -translate-x-1/2 w-12 h-12 rounded-full bg-burgundy border-2 border-burgundy text-white flex items-center justify-center shadow-md">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+                        </svg>
+                    </div>
+                    <div class="sm:w-1/2 sm:pl-10 pl-16 w-full">
+                        <span class="inline-block font-mono text-xl sm:text-2xl font-bold text-burgundy">14:20</span>
+                        <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-sky-steel mt-0.5">Взлёт</p>
+                        <h3 class="font-serif text-2xl font-semibold text-navy mt-1">Торжественная церемония</h3>
+                        <p class="text-xs sm:text-sm text-navy-muted mt-1.5 leading-relaxed">
+                            Самый трогательный момент — говорим друг другу «Да».<br>
+                            <span class="font-medium text-burgundy">Отдел ЗАГС Центрального района</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Этап 3: 15:30 -->
+                <div class="relative flex items-start sm:items-center mb-10 sm:mb-12 reveal">
+                    <div class="sm:w-1/2 sm:pr-10 sm:text-right pl-16 sm:pl-0 w-full">
+                        <span class="inline-block font-mono text-xl sm:text-2xl font-bold text-burgundy">15:30</span>
+                        <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-sky-steel mt-0.5">Бизнес-зал</p>
+                        <h3 class="font-serif text-2xl font-semibold text-navy mt-1">Фуршет</h3>
+                        <p class="text-xs sm:text-sm text-navy-muted mt-1.5 leading-relaxed">
+                            Игристое, лёгкие закуски, музыка и тёплые разговоры.<br>
+                            <span class="font-medium text-burgundy">VERONA LOFT</span>
+                        </p>
+                    </div>
+                    <div class="absolute left-6 sm:left-1/2 -translate-x-1/2 w-12 h-12 rounded-full bg-white border-2 border-sky-steel text-burgundy flex items-center justify-center shadow-sm">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 0 1-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 0 1 4.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0 1 12 15a9.065 9.065 0 0 0-6.23-.693L5 14.5m14.8.8 1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0 1 12 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5" />
+                        </svg>
+                    </div>
+                    <div class="hidden sm:block sm:w-1/2 sm:pl-10"></div>
+                </div>
+
+                <!-- Этап 4: 16:00 -->
+                <div class="relative flex items-start sm:items-center mb-10 sm:mb-12 reveal">
+                    <div class="hidden sm:block sm:w-1/2 sm:pr-10"></div>
+                    <div class="absolute left-6 sm:left-1/2 -translate-x-1/2 w-12 h-12 rounded-full bg-navy border-2 border-navy text-sky-soft flex items-center justify-center shadow-md">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09Z" />
+                        </svg>
+                    </div>
+                    <div class="sm:w-1/2 sm:pl-10 pl-16 w-full">
+                        <span class="inline-block font-mono text-xl sm:text-2xl font-bold text-burgundy">16:00</span>
+                        <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-sky-steel mt-0.5">Полёт к счастью</p>
+                        <h3 class="font-serif text-2xl font-semibold text-navy mt-1">Банкет</h3>
+                        <p class="text-xs sm:text-sm text-navy-muted mt-1.5 leading-relaxed">
+                            Праздничный ужин, тосты, танцы и незабываемый вечер.<br>
+                            <span class="font-medium text-burgundy">VERONA LOFT</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Этап 5: 22:30 -->
+                <div class="relative flex items-start sm:items-center reveal">
+                    <div class="sm:w-1/2 sm:pr-10 sm:text-right pl-16 sm:pl-0 w-full">
+                        <span class="inline-block font-mono text-xl sm:text-2xl font-bold text-burgundy">22:30</span>
+                        <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-sky-steel mt-0.5">Мягкая посадка</p>
+                        <h3 class="font-serif text-2xl font-semibold text-navy mt-1">Завершение вечера</h3>
+                        <p class="text-xs sm:text-sm text-navy-muted mt-1.5 leading-relaxed">
+                            К сожалению, даже такой прекрасный вечер может закончиться.
+                        </p>
+                    </div>
+                    <div class="absolute left-6 sm:left-1/2 -translate-x-1/2 w-12 h-12 rounded-full bg-white border-2 border-burgundy text-burgundy flex items-center justify-center shadow-sm">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z" />
+                        </svg>
+                    </div>
+                    <div class="hidden sm:block sm:w-1/2 sm:pl-10"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. ЛОКАЦИИ И МАРШРУТ (ТЕРМИНАЛЫ) ==================== -->
+        <section id="locations" class="py-16 sm:py-24 px-4 sm:px-6 max-w-5xl mx-auto">
+            <div class="text-center mb-12 reveal">
+                <p class="font-mono text-xs uppercase tracking-[0.26em] text-sky-steel mb-2">Terminals &amp; Route</p>
+                <h2 class="font-serif text-4xl sm:text-5xl text-burgundy font-semibold">Локации и маршрут</h2>
+                <p class="mt-3 text-sm sm:text-base text-navy-muted font-light max-w-xl mx-auto">
+                    Две точки нашего праздничного маршрута в Санкт-Петербурге — сохраните адреса, чтобы легко добраться к началу посадки.
+                </p>
+            </div>
+
+            <div class="relative grid grid-cols-1 lg:grid-cols-11 gap-6 lg:gap-4 items-stretch reveal reveal-delay-1">
+                <!-- Карточка 1: Терминал А — ЗАГС -->
+                <div class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 shadow-card border border-sky-soft/80 flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-sky-steel to-navy"></div>
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="font-mono text-[11px] uppercase tracking-[0.2em] px-3 py-1 rounded-full bg-sky-mist text-navy font-bold border border-sky-soft">
+                                Терминал А • Церемония
+                            </span>
+                            <span class="font-mono text-xs text-burgundy font-bold">14:00 — 14:20</span>
+                        </div>
+                        <h3 class="font-serif text-3xl text-burgundy font-semibold leading-tight">
+                            Отдел ЗАГС Центрального района
+                        </h3>
+                        <p class="mt-3 text-sm text-navy-muted leading-relaxed">
+                            <span class="font-medium text-navy">Адрес:</span> г. Санкт-Петербург, Суворовский проспект, д. 41
+                        </p>
+                        <p class="mt-2 text-xs sm:text-sm text-navy-muted leading-relaxed">
+                            Сбор гостей в <span class="font-mono font-bold text-navy">14:00</span>, торжественная церемония в <span class="font-mono font-bold text-burgundy">14:20</span>.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-5 border-t border-dashed border-sky-soft">
+                        <a href="https://yandex.ru/maps/?text=ЗАГС+Центрального+района+Санкт-Петербург+Суворовский+проспект+41"
+                           target="_blank" rel="noopener noreferrer"
+                           class="w-full py-3 px-4 rounded-xl bg-sky-mist hover:bg-navy text-navy hover:text-white border border-sky-soft hover:border-navy font-mono text-xs uppercase tracking-[0.14em] font-bold transition-all duration-300 flex items-center justify-center gap-2">
+                            <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
+                            </svg>
+                            <span>Открыть в Яндекс Картах</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Пунктирная линия маршрута с самолётиком -->
+                <div class="lg:col-span-1 flex lg:flex-col items-center justify-center py-1 lg:py-0">
+                    <div class="flex-1 w-full lg:w-0.5 h-0.5 lg:h-full border-t-2 lg:border-t-0 lg:border-l-2 border-dashed border-sky-steel/70"></div>
+                    <div class="mx-3 lg:mx-0 lg:my-3 w-10 h-10 rounded-full bg-burgundy text-white flex items-center justify-center shadow-md flex-shrink-0">
+                        <svg class="w-5 h-5 transform rotate-90 lg:rotate-90" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+                        </svg>
+                    </div>
+                    <div class="flex-1 w-full lg:w-0.5 h-0.5 lg:h-full border-t-2 lg:border-t-0 lg:border-l-2 border-dashed border-sky-steel/70"></div>
+                </div>
+
+                <!-- Карточка 2: Терминал Б — Верона Лофт -->
+                <div class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 shadow-card border border-sky-soft/80 flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-burgundy to-burgundy-deep"></div>
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="font-mono text-[11px] uppercase tracking-[0.2em] px-3 py-1 rounded-full bg-burgundy/10 text-burgundy font-bold border border-burgundy/20">
+                                Терминал Б • Фуршет и банкет
+                            </span>
+                            <span class="font-mono text-xs text-burgundy font-bold">15:30 — 16:00</span>
+                        </div>
+                        <h3 class="font-serif text-3xl text-burgundy font-semibold leading-tight">
+                            VERONA LOFT
+                        </h3>
+                        <p class="mt-3 text-sm text-navy-muted leading-relaxed">
+                            <span class="font-medium text-navy">Адрес:</span> г. Санкт-Петербург, площадка «Верона Лофт»
+                        </p>
+                        <p class="mt-2 text-xs sm:text-sm text-navy-muted leading-relaxed">
+                            Фуршет в <span class="font-mono font-bold text-navy">15:30</span>, праздничный банкет в <span class="font-mono font-bold text-burgundy">16:00</span>.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-5 border-t border-dashed border-sky-soft">
+                        <a href="https://yandex.ru/maps/?text=Верона+Лофт+Санкт-Петербург"
+                           target="_blank" rel="noopener noreferrer"
+                           class="w-full py-3 px-4 rounded-xl bg-burgundy hover:bg-burgundy-deep text-white font-mono text-xs uppercase tracking-[0.14em] font-bold transition-all duration-300 flex items-center justify-center gap-2 shadow-sm hover:shadow-md">
+                            <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
+                            </svg>
+                            <span>Открыть в Яндекс Картах</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 6. ДРЕСС-КОД НА БОРТУ (БАГАЖНЫЕ БИРКИ) ==================== -->
+        <section id="dresscode" class="py-16 sm:py-24 px-4 sm:px-6 bg-sky-mist/50 border-y border-sky-soft/70">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto reveal">
+                    <p class="font-mono text-xs uppercase tracking-[0.26em] text-sky-steel mb-2">Onboard Style</p>
+                    <h2 class="font-serif text-4xl sm:text-5xl text-burgundy font-semibold mb-4">Дресс-код на борту</h2>
+                    <p class="text-sm sm:text-base text-navy-muted font-light leading-relaxed">
+                        Мы будем очень признательны, если вы поддержите атмосферу нашего полёта и выберете наряды в оттенках палитры свадьбы. Нажмите на бирку, чтобы увидеть подсказку стиля.
+                    </p>
+                </div>
+
+                <!-- 5 багажных бирок -->
+                <div class="mt-12 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-5 sm:gap-6 justify-items-center reveal reveal-delay-1">
+                    <!-- 1. Голубой -->
+                    <button type="button" data-tip="Голубой: лёгкие платья, шёлковые блузы или светлые рубашки в небесных оттенках."
+                            class="luggage-tag w-full max-w-[168px] bg-white rounded-2xl p-3 pb-4 shadow-tag border border-sky-soft flex flex-col items-center text-center focus:outline-none">
+                        <span class="w-4 h-4 rounded-full bg-paper border-2 border-sky-steel mb-3"></span>
+                        <div class="w-full h-24 rounded-xl mb-3 shadow-inner" style="background-color: #8EB4CE;"></div>
+                        <span class="font-serif text-lg font-semibold text-navy leading-tight">Голубой</span>
+                    </button>
+
+                    <!-- 2. Бургунди -->
+                    <button type="button" data-tip="Бургунди: благородный вечерний акцент для платьев, галстуков или аксессуаров."
+                            class="luggage-tag w-full max-w-[168px] bg-white rounded-2xl p-3 pb-4 shadow-tag border border-sky-soft flex flex-col items-center text-center focus:outline-none">
+                        <span class="w-4 h-4 rounded-full bg-paper border-2 border-sky-steel mb-3"></span>
+                        <div class="w-full h-24 rounded-xl mb-3 shadow-inner" style="background-color: #6E1E2B;"></div>
+                        <span class="font-serif text-lg font-semibold text-navy leading-tight">Бургунди</span>
+                    </button>
+
+                    <!-- 3. Винный -->
+                    <button type="button" data-tip="Винный: глубокий бархатистый тон, идеально подходящий для осеннего торжества."
+                            class="luggage-tag w-full max-w-[168px] bg-white rounded-2xl p-3 pb-4 shadow-tag border border-sky-soft flex flex-col items-center text-center focus:outline-none">
+                        <span class="w-4 h-4 rounded-full bg-paper border-2 border-sky-steel mb-3"></span>
+                        <div class="w-full h-24 rounded-xl mb-3 shadow-inner" style="background-color: #4A121D;"></div>
+                        <span class="font-serif text-lg font-semibold text-navy leading-tight">Винный</span>
+                    </button>
+
+                    <!-- 4. Тёмно-синий -->
+                    <button type="button" data-tip="Тёмно-синий: безупречная классика для костюмов, пиджаков и элегантных платьев."
+                            class="luggage-tag w-full max-w-[168px] bg-white rounded-2xl p-3 pb-4 shadow-tag border border-sky-soft flex flex-col items-center text-center focus:outline-none">
+                        <span class="w-4 h-4 rounded-full bg-paper border-2 border-sky-steel mb-3"></span>
+                        <div class="w-full h-24 rounded-xl mb-3 shadow-inner" style="background-color: #1B2A4A;"></div>
+                        <span class="font-serif text-lg font-semibold text-navy leading-tight">Тёмно-синий</span>
+                    </button>
+
+                    <!-- 5. Бежевый -->
+                    <button type="button" data-tip="Бежевый: тёплый нейтральный оттенок для нежных образов и гармоничных сочетаний."
+                            class="luggage-tag col-span-2 sm:col-span-1 w-full max-w-[168px] bg-white rounded-2xl p-3 pb-4 shadow-tag border border-sky-soft flex flex-col items-center text-center focus:outline-none">
+                        <span class="w-4 h-4 rounded-full bg-paper border-2 border-sky-steel mb-3"></span>
+                        <div class="w-full h-24 rounded-xl mb-3 shadow-inner" style="background-color: #D9C9B6;"></div>
+                        <span class="font-serif text-lg font-semibold text-navy leading-tight">Бежевый</span>
+                    </button>
+                </div>
+
+                <!-- Подсказка выбранного цвета -->
+                <div id="dressCodeTipBox" class="mt-8 max-w-xl mx-auto text-center bg-white/90 border border-sky-soft rounded-2xl px-5 py-3.5 text-xs sm:text-sm text-navy-muted shadow-sm transition-all">
+                    Сочетайте любые оттенки из палитры — главное, чтобы вам было комфортно и празднично!
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 7. ПРАВИЛА ПРОВОЗА БАГАЖА — ПРО ПОДАРКИ ==================== -->
+        <section id="baggage" class="pt-16 sm:pt-24 pb-6 sm:pb-8 px-4 sm:px-6 max-w-3xl mx-auto">
+            <div class="relative bg-white rounded-3xl p-7 sm:p-11 shadow-card border border-sky-soft/80 overflow-hidden reveal">
+                <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-sky-steel via-burgundy to-navy"></div>
+
+                <div class="flex flex-col sm:flex-row items-center sm:items-start gap-6 text-center sm:text-left">
+                    <div class="w-16 h-16 rounded-2xl bg-sky-mist border border-sky-soft text-burgundy flex items-center justify-center flex-shrink-0">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 0 0 .75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 0 0-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0 1 12 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 0 1-.673-.38m0 0A2.18 2.18 0 0 1 3 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 0 1 3.413-.387m7.5 0V5.25A2.25 2.25 0 0 0 13.5 3h-3a2.25 2.25 0 0 0-2.25 2.25v.894m7.5 0a48.667 48.667 0 0 0-7.5 0" />
+                        </svg>
+                    </div>
+
+                    <div>
+                        <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-sky-steel mb-1">Baggage Allowance</p>
+                        <h2 class="font-serif text-3xl sm:text-4xl text-burgundy font-semibold mb-4">Информация о багаже и подарках</h2>
+                        <div class="space-y-3 text-sm sm:text-base text-navy-muted font-light leading-relaxed">
+                            <p>
+                                Если хотите подарить нам ценный и нужный подарок, мы будем очень благодарны за вклад в бюджет нашей молодой семьи.
+                            </p>
+                            <p>
+                                Вместо цветов будем рады бутылочке вашего любимого алкоголя. Оставьте на ней пару слов или дату, когда её стоит открыть — так у нас появится целый запас поводов вспомнить этот день.
+                            </p>
+                        </div>
+                        <p class="mt-4 pt-3.5 border-t border-sky-soft/60 text-xs sm:text-sm text-navy font-medium">
+                            ✈ Самый главный багаж на нашем рейсе — ваше присутствие, улыбки и хорошее настроение!
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 8. ТВОРЧЕСКИЕ ПОДАРКИ И СЮРПРИЗЫ — ВЕДУЩИЙ МИХАИЛ ==================== -->
+        <section id="creative-gifts" class="pt-0 pb-16 sm:pb-24 px-4 sm:px-6 max-w-3xl mx-auto">
+            <div class="relative bg-white rounded-3xl p-7 sm:p-11 shadow-card border border-sky-soft/80 overflow-hidden reveal">
+                <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-burgundy via-sky-steel to-navy"></div>
+
+                <div class="flex flex-col sm:flex-row items-center sm:items-start gap-6 text-center sm:text-left">
+                    <div class="w-16 h-16 rounded-2xl bg-sky-mist border border-sky-soft text-burgundy flex items-center justify-center flex-shrink-0">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 0 0 6-6v-1.5m-6 7.5a6 6 0 0 1-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 0 1-3-3V4.5a3 3 0 1 1 6 0v8.25a3 3 0 0 1-3 3Z" />
+                        </svg>
+                    </div>
+
+                    <div class="w-full">
+                        <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-sky-steel mb-1">Special Onboard Program</p>
+                        <h2 class="font-serif text-3xl sm:text-4xl text-burgundy font-semibold mb-4">Творческие подарки и сюрпризы</h2>
+                        <p class="text-sm sm:text-base text-navy-muted font-light leading-relaxed">
+                            Если вы планируете подготовить творческий подарок или сюрприз, пожалуйста, заранее сообщите об этом нашему ведущему — Михаилу. Он поможет гармонично вписать ваш номер в программу нашего полёта!
+                        </p>
+
+                        <div class="mt-5 pt-4 border-t border-sky-soft/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <span class="inline-flex items-center justify-center sm:justify-start gap-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-sky-steel">
+                                <span class="w-2 h-2 rounded-full bg-burgundy/80"></span>
+                                <span>Бортовая связь • Ведущий Михаил</span>
+                            </span>
+
+                            <a href="https://t.me/bobrov_show"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="inline-flex items-center justify-center gap-2.5 px-5 py-3 rounded-xl bg-burgundy hover:bg-burgundy-deep text-white font-mono text-xs uppercase tracking-[0.12em] font-bold shadow-sm hover:shadow-md transition-all duration-300">
+                                <svg class="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                                </svg>
+                                <span>Написать ведущему в Telegram • @bobrov_show</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 9. ОНЛАЙН-РЕГИСТРАЦИЯ НА РЕЙС (АНКЕТА ГОСТЯ) ==================== -->
+        <section id="rsvp" class="py-16 sm:py-24 px-4 sm:px-6 bg-gradient-to-b from-paper via-sky-mist/60 to-paper">
+            <div class="max-w-2xl mx-auto">
+                <div class="text-center mb-10 reveal">
+                    <p class="font-mono text-xs uppercase tracking-[0.26em] text-sky-steel mb-2">Online Check-in</p>
+                    <h2 class="font-serif text-4xl sm:text-5xl text-burgundy font-semibold mb-4">Анкета гостя / Онлайн-регистрация</h2>
+                    <div class="inline-flex items-center gap-2 font-mono text-xs sm:text-sm text-burgundy bg-burgundy/5 border border-dashed border-burgundy/50 rounded-full px-5 py-2 font-bold">
+                        <span>Пожалуйста, подтвердите своё присутствие до 01.06.2027</span>
+                    </div>
+                </div>
+
+                <!-- Форма регистрации -->
+                <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-ticket border border-sky-soft/80 reveal reveal-delay-1">
+                    <form id="rsvpForm" class="space-y-6" novalidate>
+                        <!-- Имя и фамилия -->
+                        <div>
+                            <label for="guestName" class="block font-mono text-xs uppercase tracking-[0.15em] text-navy font-bold mb-2">
+                                Имя и фамилия пассажира <span class="text-burgundy">*</span>
+                            </label>
+                            <input type="text" id="guestName" required placeholder="Например: Алексей Соколов"
+                                   class="w-full px-4 py-3 rounded-xl bg-paper/70 border border-sky-soft focus:border-burgundy focus:bg-white focus:outline-none text-sm text-navy placeholder:text-navy-muted/60 transition-colors" />
+                            <p id="nameError" class="hidden mt-1.5 text-xs text-burgundy font-medium">Пожалуйста, укажите ваше имя и фамилию.</p>
+                        </div>
+
+                        <!-- Присутствие -->
+                        <div>
+                            <span class="block font-mono text-xs uppercase tracking-[0.15em] text-navy font-bold mb-2.5">
+                                Сможете ли вы присутствовать? <span class="text-burgundy">*</span>
+                            </span>
+                            <div class="space-y-2.5">
+                                <div>
+                                    <input type="radio" id="attYes" name="attendance" value="С радостью приду!" class="hidden custom-radio" checked />
+                                    <label for="attYes" class="flex items-center gap-3 p-3.5 rounded-xl border border-sky-soft cursor-pointer text-sm text-navy-muted transition-all">
+                                        <span class="radio-dot w-4 h-4 rounded-full border border-sky-steel flex-shrink-0 transition-all"></span>
+                                        <span>С радостью приду!</span>
+                                    </label>
+                                </div>
+                                <div>
+                                    <input type="radio" id="attPair" name="attendance" value="Буду не один / с парой" class="hidden custom-radio" />
+                                    <label for="attPair" class="flex items-center gap-3 p-3.5 rounded-xl border border-sky-soft cursor-pointer text-sm text-navy-muted transition-all">
+                                        <span class="radio-dot w-4 h-4 rounded-full border border-sky-steel flex-shrink-0 transition-all"></span>
+                                        <span>Буду не один / с парой</span>
+                                    </label>
+                                </div>
+                                <div>
+                                    <input type="radio" id="attNo" name="attendance" value="К сожалению, не смогу быть" class="hidden custom-radio" />
+                                    <label for="attNo" class="flex items-center gap-3 p-3.5 rounded-xl border border-sky-soft cursor-pointer text-sm text-navy-muted transition-all">
+                                        <span class="radio-dot w-4 h-4 rounded-full border border-sky-steel flex-shrink-0 transition-all"></span>
+                                        <span>К сожалению, не смогу быть</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Динамическое поле для спутников -->
+                        <div id="companionsWrapper" class="hidden">
+                            <label for="guestCompanions" class="block font-mono text-xs uppercase tracking-[0.15em] text-navy font-bold mb-2">
+                                Имена спутников / членов семьи
+                            </label>
+                            <input type="text" id="guestCompanions" placeholder="Укажите имена тех, кто полетит с вами"
+                                   class="w-full px-4 py-3 rounded-xl bg-paper/70 border border-sky-soft focus:border-burgundy focus:bg-white focus:outline-none text-sm text-navy placeholder:text-navy-muted/60 transition-colors" />
+                        </div>
+
+                        <!-- Предпочтения по напиткам -->
+                        <div>
+                            <span class="block font-mono text-xs uppercase tracking-[0.15em] text-navy font-bold mb-2.5">
+                                Предпочтения по напиткам на борту
+                            </span>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                <div>
+                                    <input type="checkbox" id="dSparkling" name="drinks" value="Шампанское / Игристое" class="hidden custom-checkbox" />
+                                    <label for="dSparkling" class="flex items-center gap-3 p-3 rounded-xl border border-sky-soft cursor-pointer text-sm text-navy-muted transition-all">
+                                        <span class="check-box w-4 h-4 rounded border border-sky-steel flex items-center justify-center flex-shrink-0 transition-all">
+                                            <svg class="check-icon w-3 h-3 text-white opacity-0 transform scale-75 transition-all" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                                        </span>
+                                        <span>Шампанское / Игристое</span>
+                                    </label>
+                                </div>
+                                <div>
+                                    <input type="checkbox" id="dWhite" name="drinks" value="Белое вино" class="hidden custom-checkbox" />
+                                    <label for="dWhite" class="flex items-center gap-3 p-3 rounded-xl border border-sky-soft cursor-pointer text-sm text-navy-muted transition-all">
+                                        <span class="check-box w-4 h-4 rounded border border-sky-steel flex items-center justify-center flex-shrink-0 transition-all">
+                                            <svg class="check-icon w-3 h-3 text-white opacity-0 transform scale-75 transition-all" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                                        </span>
+                                        <span>Белое вино</span>
+                                    </label>
+                                </div>
+                                <div>
+                                    <input type="checkbox" id="dRed" name="drinks" value="Красное вино" class="hidden custom-checkbox" />
+                                    <label for="dRed" class="flex items-center gap-3 p-3 rounded-xl border border-sky-soft cursor-pointer text-sm text-navy-muted transition-all">
+                                        <span class="check-box w-4 h-4 rounded border border-sky-steel flex items-center justify-center flex-shrink-0 transition-all">
+                                            <svg class="check-icon w-3 h-3 text-white opacity-0 transform scale-75 transition-all" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                                        </span>
+                                        <span>Красное вино</span>
+                                    </label>
+                                </div>
+                                <div>
+                                    <input type="checkbox" id="dVodka" name="drinks" value="Водка" class="hidden custom-checkbox" />
+                                    <label for="dVodka" class="flex items-center gap-3 p-3 rounded-xl border border-sky-soft cursor-pointer text-sm text-navy-muted transition-all">
+                                        <span class="check-box w-4 h-4 rounded border border-sky-steel flex items-center justify-center flex-shrink-0 transition-all">
+                                            <svg class="check-icon w-3 h-3 text-white opacity-0 transform scale-75 transition-all" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                                        </span>
+                                        <span>Водка</span>
+                                    </label>
+                                </div>
+                                <div>
+                                    <input type="checkbox" id="dWhiskey" name="drinks" value="Виски" class="hidden custom-checkbox" />
+                                    <label for="dWhiskey" class="flex items-center gap-3 p-3 rounded-xl border border-sky-soft cursor-pointer text-sm text-navy-muted transition-all">
+                                        <span class="check-box w-4 h-4 rounded border border-sky-steel flex items-center justify-center flex-shrink-0 transition-all">
+                                            <svg class="check-icon w-3 h-3 text-white opacity-0 transform scale-75 transition-all" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                                        </span>
+                                        <span>Виски</span>
+                                    </label>
+                                </div>
+                                <div>
+                                    <input type="checkbox" id="dCognac" name="drinks" value="Коньяк" class="hidden custom-checkbox" />
+                                    <label for="dCognac" class="flex items-center gap-3 p-3 rounded-xl border border-sky-soft cursor-pointer text-sm text-navy-muted transition-all">
+                                        <span class="check-box w-4 h-4 rounded border border-sky-steel flex items-center justify-center flex-shrink-0 transition-all">
+                                            <svg class="check-icon w-3 h-3 text-white opacity-0 transform scale-75 transition-all" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                                        </span>
+                                        <span>Коньяк</span>
+                                    </label>
+                                </div>
+                                <div class="sm:col-span-2">
+                                    <input type="checkbox" id="dNonAlc" name="drinks" value="Безалкогольные напитки" class="hidden custom-checkbox" />
+                                    <label for="dNonAlc" class="flex items-center gap-3 p-3 rounded-xl border border-sky-soft cursor-pointer text-sm text-navy-muted transition-all">
+                                        <span class="check-box w-4 h-4 rounded border border-sky-steel flex items-center justify-center flex-shrink-0 transition-all">
+                                            <svg class="check-icon w-3 h-3 text-white opacity-0 transform scale-75 transition-all" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                                        </span>
+                                        <span>Безалкогольные напитки</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Особенности питания -->
+                        <div>
+                            <label for="guestFood" class="block font-mono text-xs uppercase tracking-[0.15em] text-navy font-bold mb-2">
+                                Особенности питания или аллергии
+                            </label>
+                            <input type="text" id="guestFood" placeholder="Например: вегетарианское меню, без орехов"
+                                   class="w-full px-4 py-3 rounded-xl bg-paper/70 border border-sky-soft focus:border-burgundy focus:bg-white focus:outline-none text-sm text-navy placeholder:text-navy-muted/60 transition-colors" />
+                        </div>
+
+                        <!-- Трек для танцпола -->
+                        <div>
+                            <label for="guestTrack" class="block font-mono text-xs uppercase tracking-[0.15em] text-navy font-bold mb-2">
+                                Какой трек точно заставит вас выйти на танцпол?
+                            </label>
+                            <input type="text" id="guestTrack" placeholder="Исполнитель и название песни"
+                                   class="w-full px-4 py-3 rounded-xl bg-paper/70 border border-sky-soft focus:border-burgundy focus:bg-white focus:outline-none text-sm text-navy placeholder:text-navy-muted/60 transition-colors" />
+                        </div>
+
+                        <!-- Кнопка отправки -->
+                        <button type="submit"
+                                id="submitRsvpBtn"
+                                class="w-full py-4 px-6 rounded-xl bg-burgundy hover:bg-burgundy-deep disabled:opacity-70 disabled:cursor-not-allowed text-white font-mono text-xs sm:text-sm uppercase tracking-[0.2em] font-bold shadow-md hover:shadow-lg transition-all duration-300 active:scale-[0.99] flex items-center justify-center gap-2.5">
+                            <svg id="submitSpinner" class="hidden w-4 h-4 animate-spin text-white flex-shrink-0" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            </svg>
+                            <span id="submitBtnText">Подтвердить посадку</span>
+                        </button>
+                    </form>
+
+                    <!-- ИМЕННОЙ ПОДТВЕРЖДЁННЫЙ МИНИ-ТАЛОН ПОСЛЕ ОТПРАВКИ -->
+                    <div id="rsvpTicket" class="hidden">
+                        <div class="relative rounded-2xl border-2 border-sky-soft bg-paper/60 overflow-hidden">
+                            <!-- Шапка мини-талона -->
+                            <div class="bg-navy text-white px-5 py-3 flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.18em]">
+                                <span>✈ WEDDING AIRLINES</span>
+                                <span class="text-sky-soft">VE 1109</span>
+                            </div>
+
+                            <!-- Содержимое мини-талона -->
+                            <div class="p-6 relative">
+                                <!-- Печать CHECK-IN COMPLETED -->
+                                <div class="sm:absolute sm:top-5 sm:right-5 mb-4 sm:mb-0 inline-flex flex-col items-center justify-center px-3.5 py-2 rounded-xl passport-stamp text-burgundy bg-burgundy/5 transform -rotate-3">
+                                    <span class="font-mono text-[10px] font-bold tracking-widest uppercase">CHECK-IN COMPLETED</span>
+                                    <span class="font-mono text-[9px] font-bold tracking-wider uppercase mt-0.5">ЖДЁМ НА БОРТУ</span>
+                                </div>
+
+                                <div class="pr-0 sm:pr-44">
+                                    <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-sky-steel">Пассажир / Passenger</p>
+                                    <h3 id="ticketGuestName" class="font-serif text-3xl text-navy font-semibold mt-0.5">Имя гостя</h3>
+                                    <p id="ticketStatus" class="font-mono text-xs text-burgundy font-bold mt-1.5"></p>
+                                </div>
+
+                                <div id="ticketDetails" class="mt-5 pt-4 border-t border-dashed border-sky-steel/60 text-xs sm:text-sm text-navy-muted space-y-1.5 whitespace-pre-line"></div>
+
+                                <!-- Статус сохранения в Google Таблицу -->
+                                <div id="syncStatusBanner" class="hidden mt-4 px-3.5 py-2.5 rounded-xl font-mono text-[11px] font-bold flex items-center gap-2"></div>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
+                            <button type="button" id="copyTicketBtn"
+                                    class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-burgundy hover:bg-burgundy-deep text-white font-mono text-xs uppercase tracking-[0.14em] font-bold transition-colors">
+                                <span id="copyBtnText">Скопировать ответ</span>
+                            </button>
+                            <button type="button" id="editRsvpBtn"
+                                    class="inline-flex items-center justify-center px-6 py-3 rounded-xl border border-sky-steel text-navy hover:border-burgundy hover:text-burgundy font-mono text-xs uppercase tracking-[0.14em] font-bold transition-colors">
+                                Изменить ответ
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== 10. ФУТЕР (НИЖНИЙ КОРЕШОК БИЛЕТА) ==================== -->
+    <footer class="bg-navy text-paper py-12 px-4 border-t-4 border-burgundy relative overflow-hidden">
+        <div class="max-w-4xl mx-auto flex flex-col items-center text-center">
+            <div class="flex items-center gap-3 font-mono text-xs sm:text-sm tracking-[0.18em] text-sky-soft uppercase">
+                <span>Рейс VE 1109</span>
+                <span>•</span>
+                <span>✈</span>
+                <span>•</span>
+                <span>11.09.2027</span>
+            </div>
+            <p class="font-serif text-3xl sm:text-4xl text-white mt-3">
+                Владислав <span class="italic text-sky-soft">&amp;</span> Екатерина
+            </p>
+            <p class="font-mono text-[11px] uppercase tracking-[0.22em] text-sky-soft/80 mt-2">
+                Санкт-Петербург • ЗАГС Центрального района • Верона Лофт
+            </p>
+
+            <!-- Декоративный штрих-код в футере -->
+            <div class="mt-7 opacity-75">
+                <svg class="w-48 h-8 text-sky-soft mx-auto" viewBox="0 0 220 32" fill="currentColor" aria-hidden="true">
+                    <rect x="6" y="0" width="3" height="32"/>
+                    <rect x="12" y="0" width="1.5" height="32"/>
+                    <rect x="18" y="0" width="4" height="32"/>
+                    <rect x="26" y="0" width="2" height="32"/>
+                    <rect x="33" y="0" width="5" height="32"/>
+                    <rect x="42" y="0" width="1.5" height="32"/>
+                    <rect x="48" y="0" width="3" height="32"/>
+                    <rect x="55" y="0" width="2" height="32"/>
+                    <rect x="62" y="0" width="4.5" height="32"/>
+                    <rect x="71" y="0" width="1.5" height="32"/>
+                    <rect x="77" y="0" width="3" height="32"/>
+                    <rect x="84" y="0" width="5" height="32"/>
+                    <rect x="93" y="0" width="2" height="32"/>
+                    <rect x="100" y="0" width="4" height="32"/>
+                    <rect x="108" y="0" width="1.5" height="32"/>
+                    <rect x="114" y="0" width="3.5" height="32"/>
+                    <rect x="122" y="0" width="2" height="32"/>
+                    <rect x="129" y="0" width="5" height="32"/>
+                    <rect x="138" y="0" width="1.5" height="32"/>
+                    <rect x="144" y="0" width="3" height="32"/>
+                    <rect x="151" y="0" width="4" height="32"/>
+                    <rect x="159" y="0" width="2" height="32"/>
+                    <rect x="166" y="0" width="4.5" height="32"/>
+                    <rect x="175" y="0" width="1.5" height="32"/>
+                    <rect x="181" y="0" width="3" height="32"/>
+                    <rect x="188" y="0" width="5" height="32"/>
+                    <rect x="197" y="0" width="2" height="32"/>
+                    <rect x="204" y="0" width="4" height="32"/>
+                    <rect x="212" y="0" width="2" height="32"/>
+                </svg>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Всплывающее уведомление (Toast) -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full bg-navy text-white font-mono text-xs shadow-lg opacity-0 pointer-events-none transition-all duration-300 translate-y-4">
+        Готово
+    </div>
+
+    <!-- Фоновая музыка без плеера (положите файл music.mp3 рядом с index.html) -->
+    <audio id="bgMusic" src="music.mp3" loop preload="auto" playsinline></audio>
+
+    <script>
+        const GOOGLE_SHEET_URL = 'https://script.google.com/macros/s/AKfycbyGlvKYNssARHQaNTSMPx1O1IkbZp0TU6q0PJcvlHVlumORaPQOVWzWtOPHvNfMXUInhw/exec';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            /* ==========================================================
+               0. ФОНОВАЯ МУЗЫКА И ОТКРЫВАЮЩАЯ СТРАНИЦА (ОБЛОЖКА ПАСПОРТА)
+               ========================================================== */
+            const bgMusic = document.getElementById('bgMusic');
+            let musicStarted = false;
+
+            // Запуск фонового трека (синхронный вызов play() важен для iOS/Android)
+            function startBackgroundMusic() {
+                if (!bgMusic || musicStarted) return;
+                try {
+                    bgMusic.volume = 0.5;
+                    const playPromise = bgMusic.play();
+                    if (playPromise !== undefined) {
+                        playPromise
+                            .then(() => {
+                                musicStarted = true;
+                                document.removeEventListener('click', startBackgroundMusic);
+                                document.removeEventListener('touchstart', startBackgroundMusic);
+                            })
+                            .catch(() => {
+                                // Браузер ограничивает автозапуск до первого касания пользователя
+                            });
+                    } else {
+                        musicStarted = true;
+                    }
+                } catch (err) {
+                    // Безопасно игнорируем, если файл ещё не загружен
+                }
+            }
+
+            // Пытаемся запустить сразу при загрузке, а также при первом клике/касании
+            startBackgroundMusic();
+            document.addEventListener('click', startBackgroundMusic);
+            document.addEventListener('touchstart', startBackgroundMusic, { passive: true });
+
+            const passportOverlay = document.getElementById('passportOverlay');
+            const passportCover = document.getElementById('passportCover');
+            const openPassportBtn = document.getElementById('openPassportBtn');
+            const reopenPassportBtn = document.getElementById('reopenPassportBtn');
+            let splashTimeout = null;
+
+            function openPassportCover() {
+                // Запускаем музыку сразу в момент нажатия «Открыть приглашение»
+                startBackgroundMusic();
+
+                if (!passportOverlay) return;
+                clearTimeout(splashTimeout);
+                passportOverlay.classList.add('is-opening');
+                document.body.classList.remove('overflow-hidden');
+
+                splashTimeout = setTimeout(() => {
+                    passportOverlay.classList.add('is-hidden');
+                    if (reopenPassportBtn) {
+                        reopenPassportBtn.classList.remove('hidden');
+                        reopenPassportBtn.classList.add('inline-flex');
+                    }
+                }, 980);
+            }
+
+            function showPassportCover() {
+                if (!passportOverlay) return;
+                clearTimeout(splashTimeout);
+                if (reopenPassportBtn) {
+                    reopenPassportBtn.classList.add('hidden');
+                    reopenPassportBtn.classList.remove('inline-flex');
+                }
+                passportOverlay.classList.remove('is-hidden');
+                void passportOverlay.offsetWidth;
+                passportOverlay.classList.remove('is-opening');
+                document.body.classList.add('overflow-hidden');
+            }
+
+            openPassportBtn?.addEventListener('click', (e) => {
+                e.stopPropagation();
+                openPassportCover();
+            });
+            passportCover?.addEventListener('click', openPassportCover);
+            reopenPassportBtn?.addEventListener('click', showPassportCover);
+
+            /* ==========================================================
+               1. ТАБЛО ОБРАТНОГО ОТСЧЁТА ДО 11.09.2027 14:00 (UTC+3)
+               ========================================================== */
+            const targetDate = new Date('2027-09-11T14:00:00+03:00').getTime();
+            const daysEl = document.getElementById('cd-days');
+            const hoursEl = document.getElementById('cd-hours');
+            const minutesEl = document.getElementById('cd-minutes');
+            const secondsEl = document.getElementById('cd-seconds');
+            const daysLabel = document.getElementById('cd-days-label');
+            const hoursLabel = document.getElementById('cd-hours-label');
+            const minutesLabel = document.getElementById('cd-minutes-label');
+            const secondsLabel = document.getElementById('cd-seconds-label');
+            const countdownGrid = document.getElementById('countdownGrid');
+            const countdownMessage = document.getElementById('countdownMessage');
+
+            function pluralize(num, forms) {
+                const n = Math.abs(num) % 100;
+                const n1 = n % 10;
+                if (n > 10 && n < 20) return forms[2];
+                if (n1 > 1 && n1 < 5) return forms[1];
+                if (n1 === 1) return forms[0];
+                return forms[2];
+            }
+
+            function updateCountdown() {
+                const diff = targetDate - Date.now();
+                if (diff <= 0) {
+                    countdownGrid?.classList.add('hidden');
+                    countdownMessage?.classList.remove('hidden');
+                    return;
+                }
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+                if (daysEl) daysEl.textContent = days;
+                if (hoursEl) hoursEl.textContent = String(hours).padStart(2, '0');
+                if (minutesEl) minutesEl.textContent = String(minutes).padStart(2, '0');
+                if (secondsEl) secondsEl.textContent = String(seconds).padStart(2, '0');
+
+                if (daysLabel) daysLabel.textContent = pluralize(days, ['день', 'дня', 'дней']);
+                if (hoursLabel) hoursLabel.textContent = pluralize(hours, ['час', 'часа', 'часов']);
+                if (minutesLabel) minutesLabel.textContent = pluralize(minutes, ['минута', 'минуты', 'минут']);
+                if (secondsLabel) secondsLabel.textContent = pluralize(seconds, ['секунда', 'секунды', 'секунд']);
+            }
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+
+            /* ==========================================================
+               2. ИНТЕРАКТИВНЫЕ БАГАЖНЫЕ БИРКИ ДРЕСС-КОДА
+               ========================================================== */
+            const tags = document.querySelectorAll('.luggage-tag');
+            const tipBox = document.getElementById('dressCodeTipBox');
+
+            tags.forEach((tag) => {
+                tag?.addEventListener('click', () => {
+                    tags.forEach((t) => t.classList.remove('tag-active', 'ring-2', 'ring-burgundy'));
+                    tag.classList.add('tag-active', 'ring-2', 'ring-burgundy');
+                    if (tipBox) {
+                        tipBox.textContent = tag.getAttribute('data-tip') || '';
+                    }
+                });
+            });
+
+            /* ==========================================================
+               3. ПЛАВНОЕ ПОЯВЛЕНИЕ ПРИ ПРОКРУТКЕ
+               ========================================================== */
+            const revealEls = document.querySelectorAll('.reveal');
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('active');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.1 });
+                revealEls.forEach((el) => observer.observe(el));
+            } else {
+                revealEls.forEach((el) => el.classList.add('active'));
+            }
+
+            /* ==========================================================
+               4. ОНЛАЙН-РЕГИСТРАЦИЯ НА РЕЙС (RSVP + GOOGLE ТАБЛИЦА)
+               ========================================================== */
+            const rsvpForm = document.getElementById('rsvpForm');
+            const rsvpTicket = document.getElementById('rsvpTicket');
+            const guestNameInput = document.getElementById('guestName');
+            const nameError = document.getElementById('nameError');
+            const companionsWrapper = document.getElementById('companionsWrapper');
+            const attendanceRadios = document.querySelectorAll('input[name="attendance"]');
+            const submitRsvpBtn = document.getElementById('submitRsvpBtn');
+            const submitSpinner = document.getElementById('submitSpinner');
+            const submitBtnText = document.getElementById('submitBtnText');
+
+            const ticketGuestName = document.getElementById('ticketGuestName');
+            const ticketStatus = document.getElementById('ticketStatus');
+            const ticketDetails = document.getElementById('ticketDetails');
+            const syncStatusBanner = document.getElementById('syncStatusBanner');
+            const copyTicketBtn = document.getElementById('copyTicketBtn');
+            const copyBtnText = document.getElementById('copyBtnText');
+            const editRsvpBtn = document.getElementById('editRsvpBtn');
+
+            let summaryForCopy = '';
+
+            attendanceRadios.forEach((radio) => {
+                radio?.addEventListener('change', () => {
+                    const attPair = document.getElementById('attPair');
+                    if (attPair?.checked) {
+                        companionsWrapper?.classList.remove('hidden');
+                    } else {
+                        companionsWrapper?.classList.add('hidden');
+                    }
+                });
+            });
+
+            guestNameInput?.addEventListener('input', () => {
+                if (guestNameInput.value.trim()) {
+                    nameError?.classList.add('hidden');
+                    guestNameInput.classList.remove('border-burgundy');
+                }
+            });
+
+            rsvpForm?.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const name = guestNameInput ? guestNameInput.value.trim() : '';
+                if (!name) {
+                    nameError?.classList.remove('hidden');
+                    guestNameInput?.classList.add('border-burgundy');
+                    guestNameInput?.focus();
+                    return;
+                }
+
+                const checkedAttendance = document.querySelector('input[name="attendance"]:checked');
+                const attendance = checkedAttendance ? checkedAttendance.value : 'С радостью приду!';
+                const companionsInput = document.getElementById('guestCompanions');
+                const foodInput = document.getElementById('guestFood');
+                const trackInput = document.getElementById('guestTrack');
+
+                const companions = companionsInput ? companionsInput.value.trim() : '';
+                const drinks = Array.from(document.querySelectorAll('input[name="drinks"]:checked')).map((el) => el.value);
+                const food = foodInput ? foodInput.value.trim() : '';
+                const track = trackInput ? trackInput.value.trim() : '';
+
+                // Блокируем кнопку и показываем спиннер
+                if (submitRsvpBtn) submitRsvpBtn.disabled = true;
+                submitSpinner?.classList.remove('hidden');
+                if (submitBtnText) submitBtnText.textContent = 'Отправляем данные...';
+
+                let syncResult = 'disabled';
+                try {
+                    if (GOOGLE_SHEET_URL) {
+                        await fetch(GOOGLE_SHEET_URL, {
+                            method: 'POST',
+                            mode: 'no-cors',
+                            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                            body: JSON.stringify({ name, attendance, companions, drinks, food, track })
+                        });
+                        syncResult = 'success';
+                    }
+                } catch (err) {
+                    syncResult = 'error';
+                } finally {
+                    // Всегда возвращаем кнопку в исходное состояние
+                    if (submitRsvpBtn) submitRsvpBtn.disabled = false;
+                    submitSpinner?.classList.add('hidden');
+                    if (submitBtnText) submitBtnText.textContent = 'Подтвердить посадку';
+                }
+
+                // Заполняем подтверждённый мини-талон
+                if (ticketGuestName) ticketGuestName.textContent = name;
+                if (ticketStatus) ticketStatus.textContent = `Статус: ${attendance}`;
+
+                const detailLines = [];
+                if (companions) detailLines.push(`Спутники: ${companions}`);
+                if (drinks.length > 0) detailLines.push(`Напитки: ${drinks.join(', ')}`);
+                if (food) detailLines.push(`Питание / аллергии: ${food}`);
+                if (track) detailLines.push(`Трек для танцпола: ${track}`);
+
+                if (ticketDetails) {
+                    ticketDetails.textContent = detailLines.length > 0
+                        ? detailLines.join('\n')
+                        : 'Данные регистрации сохранены. До встречи на борту!';
+                }
+
+                // Настраиваем бейдж статуса отправки в Google Таблицу
+                if (syncStatusBanner) {
+                    syncStatusBanner.className = 'mt-4 px-3.5 py-2.5 rounded-xl border font-mono text-[11px] sm:text-xs leading-relaxed';
+                    if (syncResult === 'success') {
+                        syncStatusBanner.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-800');
+                        syncStatusBanner.textContent = '✓ Ответ сохранён в список гостей';
+                    } else if (syncResult === 'error') {
+                        syncStatusBanner.classList.add('bg-amber-50', 'border-amber-300', 'text-burgundy');
+                        syncStatusBanner.textContent = '⚠ Не удалось отправить автоматически — нажмите «Скопировать ответ» и отправьте нам в мессенджер';
+                    } else {
+                        syncStatusBanner.classList.add('hidden');
+                        syncStatusBanner.textContent = '';
+                    }
+                }
+
+                summaryForCopy = [
+                    `Регистрация на рейс VE 1109 (Владислав & Екатерина, 11.09.2027)`,
+                    `Пассажир: ${name}`,
+                    `Статус: ${attendance}`,
+                    ...detailLines
+                ].join('\n');
+
+                rsvpForm.classList.add('hidden');
+                rsvpTicket?.classList.remove('hidden');
+                rsvpTicket?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+                if (syncResult === 'success') {
+                    showToast('Ответ сохранён в список гостей!');
+                } else if (syncResult === 'error') {
+                    showToast('Нет соединения — скопируйте ответ вручную');
+                } else {
+                    showToast('Регистрация подтверждена!');
+                }
+            });
+
+            copyTicketBtn?.addEventListener('click', () => {
+                try {
+                    const ta = document.createElement('textarea');
+                    ta.value = summaryForCopy;
+                    ta.style.position = 'fixed';
+                    ta.style.opacity = '0';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(ta);
+
+                    if (copyBtnText) copyBtnText.textContent = 'Скопировано!';
+                    showToast('Ответ скопирован в буфер обмена');
+                    setTimeout(() => {
+                        if (copyBtnText) copyBtnText.textContent = 'Скопировать ответ';
+                    }, 2400);
+                } catch (err) {
+                    showToast('Не удалось скопировать ответ');
+                }
+            });
+
+            editRsvpBtn?.addEventListener('click', () => {
+                rsvpTicket?.classList.add('hidden');
+                rsvpForm?.classList.remove('hidden');
+            });
+
+            /* ==========================================================
+               5. TOAST-УВЕДОМЛЕНИЕ
+               ========================================================== */
+            let toastTimer = null;
+            function showToast(msg) {
+                const toast = document.getElementById('toast');
+                if (!toast) return;
+                toast.textContent = msg;
+                toast.classList.remove('opacity-0', 'translate-y-4');
+                toast.classList.add('opacity-100', 'translate-y-0');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toast.classList.add('opacity-0', 'translate-y-4');
+                    toast.classList.remove('opacity-100', 'translate-y-0');
+                }, 2600);
+            }
+        });
+    </script>
+</body>
+</html>
